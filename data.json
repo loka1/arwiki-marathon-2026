@@ -1,0 +1,159 @@
+{
+  "meta": {
+    "wiki": "arwiki",
+    "wiki_name": "ويكيبيديا العربية",
+    "event": {
+      "title": "مسابقة التحرير",
+      "start": "12 أكتوبر",
+      "end": "22 أكتوبر",
+      "organizers": [
+        "Mohammed Qays",
+        "روتانا"
+      ]
+    },
+    "prizes": {
+      "category_1": {
+        "first": "150 دولار",
+        "second": "100 دولار",
+        "rule": "المستخدمون الذين يملكون أكثر من 1000 تعديل"
+      },
+      "category_2": {
+        "first": "150 دولار",
+        "second": "100 دولار",
+        "rule": "المستخدمون الذين يملكون أقل من 1000 تعديل"
+      }
+    },
+    "sources": {
+      "replica": {
+        "cluster": "analytics",
+        "host": "arwiki.analytics.db.svc.wikimedia.cloud",
+        "database": "arwiki",
+        "table": "user (user_id, user_name, user_editcount, user_registration)",
+        "tool": "lokasbot via ssh toolforge -> become lokasbot -> sql arwiki"
+      },
+      "api": {
+        "endpoint": "https://ar.wikipedia.org/w/api.php",
+        "params": "action=query&format=json&list=users&ususers=<13 users>|&usprop=editcount|registration"
+      }
+    },
+    "fetched_at": "2026-12-25T06:22:16Z",
+    "total_participants": 13,
+    "category_1_count": 7,
+    "category_2_count": 6
+  },
+  "first_phase_usernames": [
+    "فيصل",
+    "Mishary94",
+    "أحمد ناجي",
+    "لوقا",
+    "بن خليف",
+    "Cestsalam",
+    "Ali.tinbo"
+  ],
+  "participants": [
+    {
+      "user_id": 675767,
+      "username": "فيصل",
+      "editcount": 152263,
+      "registration": "2013-09-24T09:00:02Z",
+      "category": 1,
+      "category_label": "الفئة الأولى (أكثر من 1000 تعديل)"
+    },
+    {
+      "user_id": 901291,
+      "username": "Mishary94",
+      "editcount": 51446,
+      "registration": "2014-12-23T14:22:12Z",
+      "category": 1,
+      "category_label": "الفئة الأولى (أكثر من 1000 تعديل)"
+    },
+    {
+      "user_id": 1186377,
+      "username": "أحمد ناجي",
+      "editcount": 41736,
+      "registration": "2016-05-14T18:19:08Z",
+      "category": 1,
+      "category_label": "الفئة الأولى (أكثر من 1000 تعديل)"
+    },
+    {
+      "user_id": 1950206,
+      "username": "لوقا",
+      "editcount": 20396,
+      "registration": "2020-10-05T17:05:28Z",
+      "category": 1,
+      "category_label": "الفئة الأولى (أكثر من 1000 تعديل)"
+    },
+    {
+      "user_id": 1070737,
+      "username": "بن خليف",
+      "editcount": 11291,
+      "registration": "2015-09-23T13:03:13Z",
+      "category": 1,
+      "category_label": "الفئة الأولى (أكثر من 1000 تعديل)"
+    },
+    {
+      "user_id": 2480328,
+      "username": "Cestsalam",
+      "editcount": 3328,
+      "registration": "2023-08-20T16:41:33Z",
+      "category": 1,
+      "category_label": "الفئة الأولى (أكثر من 1000 تعديل)"
+    },
+    {
+      "user_id": 2304055,
+      "username": "Ali.tinbo",
+      "editcount": 1772,
+      "registration": "2022-08-06T09:19:33Z",
+      "category": 1,
+      "category_label": "الفئة الأولى (أكثر من 1000 تعديل)"
+    },
+    {
+      "user_id": 2621141,
+      "username": "لطيفة النوفلية",
+      "editcount": 644,
+      "registration": "2024-07-12T16:30:06Z",
+      "category": 2,
+      "category_label": "الفئة الثانية (أقل من 1000 تعديل)"
+    },
+    {
+      "user_id": 2696298,
+      "username": "Yaz1998",
+      "editcount": 310,
+      "registration": "2025-01-02T14:17:26Z",
+      "category": 2,
+      "category_label": "الفئة الثانية (أقل من 1000 تعديل)"
+    },
+    {
+      "user_id": 2704729,
+      "username": "Coco Tweets",
+      "editcount": 288,
+      "registration": "2025-01-24T16:24:33Z",
+      "category": 2,
+      "category_label": "الفئة الثانية (أقل من 1000 تعديل)"
+    },
+    {
+      "user_id": 3019507,
+      "username": "Yacoup almahdi",
+      "editcount": 118,
+      "registration": "2026-08-25T19:37:48Z",
+      "category": 2,
+      "category_label": "الفئة الثانية (أقل من 1000 تعديل)"
+    },
+    {
+      "user_id": 3022561,
+      "username": "SsoudQ8",
+      "editcount": 25,
+      "registration": "2026-08-31T03:17:41Z",
+      "category": 2,
+      "category_label": "الفئة الثانية (أقل من 1000 تعديل)"
+    },
+    {
+      "user_id": 3013033,
+      "username": "أبو صفوان فهد",
+      "editcount": 11,
+      "registration": "2026-08-14T14:09:14Z",
+      "category": 2,
+      "category_label": "الفئة الثانية (أقل من 1000 تعديل)"
+    }
+  ]
+}

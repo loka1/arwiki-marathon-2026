@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مسابقة التحرير — الفئة الأولى</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0e1726;
+      --bg-soft: #15233a;
+      --card: #182a44;
+      --card-2: #1e3454;
+      --line: rgba(255, 255, 255, 0.09);
+      --text: #eef3fb;
+      --muted: #9fb0c9;
+      --gold: #f5c451;
+      --gold-2: #e0a526;
+      --teal: #35c8b0;
+      --silver: #c8d3e3;
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
+      background:
+        radial-gradient(1100px 500px at 85% -10%, rgba(53, 200, 176, 0.16), transparent 60%),
+        radial-gradient(900px 480px at 10% 0%, rgba(245, 196, 81, 0.16), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.7;
+    }
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 36px 18px 70px; }
+
+    /* Header */
+    header.hero {
+      background: linear-gradient(140deg, rgba(245, 196, 81, 0.16), rgba(53, 200, 176, 0.1) 55%, rgba(24, 42, 68, 0.4));
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 34px 28px 28px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    header.hero::after {
+      content: "";
+      position: absolute;
+      inset-inline-start: -70px;
+      top: -70px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 196, 81, 0.28), transparent 70%);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(245, 196, 81, 0.12);
+      border: 1px solid rgba(245, 196, 81, 0.35);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { margin: 0 0 10px; font-size: clamp(26px, 4vw, 40px); font-weight: 800; letter-spacing: -0.3px; }
+    .subtitle { color: var(--muted); margin: 0 0 20px; font-size: 15px; max-width: 760px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 13.5px;
+      color: #dbe6f5;
+    }
+    .chip b { color: var(--gold); font-weight: 700; }
+
+    /* Prizes */
+    .prizes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
+    .prize-card {
+      background: rgba(24, 42, 68, 0.78);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+    .prize-card h3 { margin: 0 0 8px; font-size: 16px; color: #fff; }
+    .prize-card p { margin: 0 0 6px; color: var(--muted); font-size: 13px; }
+    .prize-row { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; font-size: 14px; }
+    .prize-row .place { color: #cdd9ea; }
+    .prize-row .amount { color: var(--gold); font-weight: 800; font-size: 17px; }
+    .prize-card.cat2 .prize-row .amount { color: var(--teal); }
+
+    /* Sections */
+    main { margin-top: 30px; }
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .section-head h2 { margin: 0; font-size: 22px; font-weight: 800; }
+    .section-head .rule { color: var(--muted); font-size: 13px; }
+    .badge-count {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 34px; height: 34px; padding: 0 10px; border-radius: 12px;
+      background: rgba(245, 196, 81, 0.16); border: 1px solid rgba(245, 196, 81, 0.4);
+      color: var(--gold); font-weight: 800; font-size: 15px;
+    }
+    .badge-count.teal { background: rgba(53, 200, 176, 0.14); border-color: rgba(53, 200, 176, 0.4); color: var(--teal); }
+
+    .panel {
+      background: linear-gradient(180deg, var(--card), var(--card-2));
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .panel.primary { border-color: rgba(245, 196, 81, 0.35); }
+    table { width: 100%; border-collapse: collapse; }
+    thead th {
+      text-align: right;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.03);
+      white-space: nowrap;
+    }
+    tbody td { padding: 14px 18px; border-bottom: 1px solid var(--line); font-size: 14.5px; vertical-align: middle; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
+    .rank {
+      width: 30px; height: 30px; border-radius: 10px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 13px;
+      background: rgba(255, 255, 255, 0.07); color: #d7e2f2;
+    }
+    .rank.top1 { background: linear-gradient(135deg, #f5c451, #d9991f); color: #2a1c00; }
+    .rank.top2 { background: linear-gradient(135deg, #dbe4f0, #aebcd0); color: #1a2330; }
+    .rank.top3 { background: linear-gradient(135deg, #d79a6a, #b57544); color: #2a1500; }
+    .user { display: flex; align-items: center; gap: 12px; }
+    .avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 16px; color: #0e1726;
+      background: linear-gradient(135deg, var(--gold), #e8b83e);
+      flex: 0 0 auto;
+    }
+    .cat2 .avatar { background: linear-gradient(135deg, var(--teal), #1c9c8a); color: #062a26; }
+    .user .name { font-weight: 700; color: #fff; direction: ltr; unicode-bidi: plaintext; }
+    .user .name.ar { direction: rtl; }
+    .editcount { font-weight: 800; font-size: 15px; color: var(--gold); direction: ltr; unicode-bidi: plaintext; }
+    .cat2 .editcount { color: var(--teal); }
+    .reg { color: var(--muted); font-size: 13px; direction: ltr; unicode-bidi: plaintext; }
+    .tag {
+      display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: rgba(245, 196, 81, 0.14); color: var(--gold); border: 1px solid rgba(245, 196, 81, 0.32);
+    }
+    .cat2 .tag { background: rgba(53, 200, 176, 0.12); color: var(--teal); border-color: rgba(53, 200, 176, 0.3); }
+
+    .note {
+      margin-top: 14px; color: var(--muted); font-size: 12.5px;
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .note code { background: rgba(255, 255, 255, 0.07); padding: 2px 7px; border-radius: 7px; color: #d8e4f5; direction: ltr; }
+    footer { margin-top: 28px; color: var(--muted); font-size: 12.5px; text-align: center; }
+
+    /* Day links section */
+    .days-section { margin-top: 30px; }
+    .days-section h2 { font-size: 21px; font-weight: 800; margin: 0 0 6px; }
+    .days-section .desc { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
+    .day-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px; }
+    .day-link {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      text-decoration: none; padding: 12px 10px; border-radius: 14px;
+      background: linear-gradient(180deg, var(--card), var(--card-2));
+      border: 1px solid var(--line); color: #e8f0fb; font-weight: 700; font-size: 13.5px;
+      transition: all .15s;
+    }
+    .day-link:hover { border-color: rgba(245, 196, 81, 0.55); transform: translateY(-2px); color: #fff; }
+    .day-link small { color: var(--muted); font-size: 10.5px; font-weight: 600; }
+    .day-link.all { border-color: rgba(53, 200, 176, 0.45); background: linear-gradient(180deg, rgba(53, 200, 176, 0.16), rgba(24, 42, 68, 0.9)); }
+    .day-link.all small { color: var(--teal); }
+
+    .loading, .error {
+      padding: 40px 24px; text-align: center; color: var(--muted);
+      background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+    }
+    .error { color: #ffb4b4; }
+    .error code { color: #ffe7a8; direction: ltr; display: inline-block; margin-top: 6px; }
+
+    @media (max-width: 720px) {
+      .prizes { grid-template-columns: 1fr; }
+      thead th:nth-child(4), tbody td:nth-child(4) { display: none; }
+      tbody td, thead th { padding: 12px 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">✨ مسابقة تحرير ويكيبيديا العربية</div>
+      <h1>قائمة المشاركين — الفئة الأولى</h1>
+      <p class="subtitle" id="subtitle">
+        المستخدمون الذين يملكون أكثر من 1000 تعديل، مرتبين حسب إجمالي عدد التعديلات.
+      </p>
+      <div class="hero-meta" id="heroMeta"></div>
+      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+        <a class="chip" href="all.html" style="text-decoration:none;border-color:rgba(53,200,176,.45);color:#bff5ea;font-weight:700">📊 الإحصائيات اليومية لكل المستخدمين</a>
+      </div>
+    </header>
+
+    <section class="prizes" id="prizes"></section>
+
+    <section class="days-section">
+      <h2>📆 صفحات الأيام والإحصائيات اليومية</h2>
+      <div class="desc">روابط لكل أيام الحدث (12–22 أكتوبر) وصفحة «الكل» التي تجمع كل الأيام مع التحليلات المتقدمة (بتوقيت الكويت UTC+3، نطاق المقالات فقط).</div>
+      <div class="day-links">
+      <a class="day-link all" href="all.html"><span>🗂️ الكل (12–22)</span><small>كل الأيام + الرسوم البيانية</small></a>
+      <a class="day-link" href="day-12.html"><span>📅 12 أكتوبر</span><small>صفحة اليوم</small></a>
+      <a class="day-link" href="day-13.html"><span>📅 13 أكتوبر</span><small>صفحة اليوم</small></a>
+      <a class="day-link" href="day-14.html"><span>📅 14 أكتوبر</span><small>صفحة اليوم</small></a>
+      <a class="day-link" href="day-15.html"><span>📅 15 أكتوبر</span><small>صفحة اليوم</small></a>
+      <a class="day-link" href="day-16.html"><span>📅 16 أكتوبر</span><small>صفحة اليوم</small></a>
+      <a class="day-link" href="day-17.html"><span>📅 17 أكتوبر</span><small>صفحة اليوم</small></a>
+      <a class="day-link" href="day-18.html"><span>📅 18 أكتوبر</span><small>صفحة اليوم</small></a>
+      <a class="day-link" href="day-19.html"><span>📅 19 أكتوبر</span><small>صفحة اليوم</small></a>
+      <a class="day-link" href="day-20.html"><span>📅 20 أكتوبر</span><small>صفحة اليوم</small></a>
+      <a class="day-link" href="day-21.html"><span>📅 21 أكتوبر</span><small>صفحة اليوم</small></a>
+      <a class="day-link" href="day-22.html"><span>📅 22 أكتوبر</span><small>صفحة اليوم</small></a>
+      </div>
+    </section>
+
+    <main id="content">
+      <div class="loading">جارٍ تحميل البيانات من <code>data.json</code> ...</div>
+    </main>
+
+    <footer id="footer"></footer>
+  </div>
+
+  <script>
+    const $ = (sel) => document.querySelector(sel);
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const isArabic = (s) => /[\u0600-\u06FF]/.test(s);
+    const fmt = (n) => new Intl.NumberFormat('en-US').format(n);
+    const fmtDate = (iso) => iso ? new Date(iso).toLocaleDateString('ar', { year: 'numeric', month: 'long', day: 'numeric' }) : '—';
+
+    function initials(name) {
+      const parts = name.trim().split(/\s+/).filter(Boolean);
+      if (parts.length === 1) return parts[0].slice(0, 2);
+      return (parts[0][0] || '') + (parts[1][0] || '');
+    }
+
+    function row(p, idx) {
+      const topClass = idx === 0 ? 'top1' : idx === 1 ? 'top2' : idx === 2 ? 'top3' : '';
+      return `
+        <tr>
+          <td><span class="rank ${topClass}">${idx + 1}</span></td>
+          <td>
+            <div class="user">
+              <span class="avatar">${esc(initials(p.username))}</span>
+              <span class="name ${isArabic(p.username) ? 'ar' : ''}">${esc(p.username)}</span>
+            </div>
+          </td>
+          <td><span class="editcount">${fmt(p.editcount)}</span></td>
+          <td><span class="reg">${p.registration ? fmtDate(p.registration) : '—'}</span></td>
+          <td><span class="tag">${p.editcount > 1000 ? 'أكثر من 1000 تعديل' : 'أقل من 1000 تعديل'}</span></td>
+        </tr>`;
+    }
+
+    function panel(list, cls) {
+      return `
+        <div class="panel ${cls}">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:56px">#</th>
+                <th>المستخدم</th>
+                <th>عدد التعديلات</th>
+                <th>تاريخ التسجيل</th>
+                <th>الفئة</th>
+              </tr>
+            </thead>
+            <tbody>${list.map(row).join('')}</tbody>
+          </table>
+        </div>`;
+    }
+
+    fetch('data.json', { cache: 'no-store' })
+      .then((r) => {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then((data) => {
+        const meta = data.meta || {};
+        const ev = meta.event || {};
+        const cat1 = (data.participants || []).filter((p) => p.category === 1).sort((a, b) => b.editcount - a.editcount);
+        const cat2 = (data.participants || []).filter((p) => p.category === 2).sort((a, b) => b.editcount - a.editcount);
+
+        $('#subtitle').textContent = `المشاركون في الفئة الأولى (أكثر من 1000 تعديل): ${cat1.length} مستخدمًا من أصل ${meta.total_participants || (cat1.length + cat2.length)} مشاركًا.`;
+
+        $('#heroMeta').innerHTML = `
+          <span class="chip">📅 من <b>${esc(ev.start || '12 أكتوبر')}</b> حتى <b>${esc(ev.end || '22 أكتوبر')}</b></span>
+          <span class="chip">🗂️ ${esc(meta.wiki_name || 'ويكيبيديا العربية')}</span>
+          <span class="chip">🧑‍⚖️ الإشراف: <b>${esc((ev.organizers || []).join(' و '))}</b></span>
+          <span class="chip">⏱️ آخر تحديث: <b>${esc(meta.fetched_at ? new Date(meta.fetched_at).toLocaleString('ar') : '—')}</b></span>`;
+
+        const pz = meta.prizes || {};
+        const card = (title, p, cls) => `
+          <div class="prize-card ${cls}">
+            <h3>${esc(title)}</h3>
+            <p>${esc(p?.rule || '')}</p>
+            <div class="prize-row"><span class="place">🥇 المركز الأول</span><span class="amount">${esc(p?.first || '150 دولار')}</span></div>
+            <div class="prize-row"><span class="place">🥈 المركز الثاني</span><span class="amount">${esc(p?.second || '100 دولار')}</span></div>
+          </div>`;
+        $('#prizes').innerHTML =
+          card('الفئة الأولى (أكثر من 1000 تعديل)', pz.category_1, 'cat1') +
+          card('الفئة الثانية (أقل من 1000 تعديل)', pz.category_2, 'cat2');
+
+        $('#content').innerHTML = `
+          <section>
+            <div class="section-head">
+              <div>
+                <h2>🏆 الفئة الأولى — المرحلة الأولى</h2>
+                <div class="rule">المستخدمون الذين يملكون أكثر من 1000 تعديل</div>
+              </div>
+              <span class="badge-count">${cat1.length}</span>
+            </div>
+            ${cat1.length ? panel(cat1, 'primary') : '<div class="loading">لا يوجد مشاركون في هذه الفئة.</div>'}
+            <div class="note">المصدر: <code>arwiki</code> database replica + Wikimedia API batch — انظر <code>DOCUMENTATION.md</code>.</div>
+          </section>
+
+          <section style="margin-top:34px">
+            <div class="section-head">
+              <div>
+                <h2>🥈 الفئة الثانية</h2>
+                <div class="rule">المستخدمون الذين يملكون أقل من 1000 تعديل</div>
+              </div>
+              <span class="badge-count teal">${cat2.length}</span>
+            </div>
+            ${cat2.length ? panel(cat2, 'cat2') : '<div class="loading">لا يوجد مشاركون في هذه الفئة.</div>'}
+          </section>`;
+
+        $('#footer').innerHTML = `قائمة المشاركين — ${esc(meta.wiki_name || '')} · البيانات من <code>data.json</code> · عدد التعديلات إجمالي تعديلات الحساب على ويكيبديا العربية.`;
+      })
+      .catch((err) => {
+        $('#content').innerHTML = `
+          <div class="error">
+            تعذّر تحميل <code>data.json</code> (${esc(err.message)}).<br>
+            شغّل الموقع عبر خادم محلي: <code>python3 -m http.server 8080</code> ثم افتح <code>http://localhost:8080</code>.
+          </div>`;
+      });
+  </script>
+</body>
+</html>
